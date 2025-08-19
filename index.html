@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+  <title>LongLyfe Football Academy (LLFA) — Cape Town</title>
+  <meta name="description" content="LongLyfe Football Academy (LLFA) develops young footballers in Cape Town from ages 9–23. Training Tue–Thu 17:00–19:00.">
+  <!-- <link rel="stylesheet" href="styles.css" /> -->
+  <style>
+    /* LLFA Landing Styles */
+:root{
+  --bg:#0b1116;
+  --ink:#0f1720;
+  --text:#e9eef3;
+  --muted:#b6c2cf;
+  --brand:#1fbf75;       /* pitch green */
+  --brand-ink:#0e7c4b;
+  --card:#111a22;
+  --card-2:#0f161d;
+  --line:rgba(255,255,255,.08);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(31,191,117,.18), transparent 60%),
+    linear-gradient(180deg, #0a0f14, #0b1116 20% 80%, #0a0f14);
+}
+
+a{color:var(--text); text-decoration:none}
+a:hover{opacity:.9}
+
+.container{width:min(1100px, 92%); margin-inline:auto}
+
+.site-header{
+  position:sticky; top:0; z-index:4;
+  background: linear-gradient(180deg, #0b1116, rgba(11,17,22,.7));
+  border-bottom:1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+.header-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+.brand{display:flex; align-items:center; gap:14px}
+.brand .logo{display:grid; place-items:center; width:46px; height:46px; border-radius:50%; color:var(--brand); background:rgba(31,191,117,.12); border:1px solid var(--line)}
+.brand svg{width:28px; height:28px}
+.brand h1{font-size:20px; line-height:1.1; margin:0}
+.brand .tag{margin:2px 0 0; color:var(--muted); font-size:13px}
+.top-actions{display:flex; gap:8px; align-items:center}
+
+.btn{
+  --bg:transparent; --fg:var(--text);
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--bg); color:var(--fg);
+  transition:.2s ease; box-shadow:none; font-weight:600
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{--bg:linear-gradient(180deg, var(--brand), var(--brand-ink)); border:0}
+.btn.ghost{--bg:transparent;}
+
+.hero{padding:42px 0 18px}
+.hero-inner{display:grid; gap:26px; grid-template-columns: 1.1fr .9fr; align-items:stretch}
+.hero-copy h2{font-size:38px; line-height:1.1; margin:6px 0 10px}
+.hero-copy p{color:var(--muted); max-width:58ch}
+.bullets{padding:0; list-style:none; display:grid; gap:6px; margin:10px 0 16px}
+.bullets li{border-left:3px solid var(--brand); padding:6px 10px; background:rgba(255,255,255,.02); border-radius:4px}
+
+.hero-card .card{margin-left:auto; max-width:480px}
+
+.card{
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border:1px solid var(--line);
+  border-radius:16px; padding:18px; box-shadow: var(--shadow);
+}
+.card-title{margin-top:0}
+.kv{display:grid; grid-template-columns:110px 1fr; gap:6px 12px; padding:8px 0; border-top:1px dashed var(--line)}
+.kv:first-of-type{border-top:0}
+.kv .k{color:var(--muted)}
+.kv .v a{color:#b9ffe2; text-decoration:underline dotted}
+
+.section{padding:48px 0}
+.section.alt{background:linear-gradient(180deg, rgba(255,255,255,.02), transparent)}
+.grid-2{display:grid; gap:24px; grid-template-columns:1fr 1fr}
+.note p{margin:.4rem 0}
+
+.schedule{list-style:none; padding:0; display:grid; gap:12px}
+.schedule li{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 14px; border:1px solid var(--line); border-radius:12px;
+  background:
+    linear-gradient(135deg, rgba(31,191,117,.08), transparent 60%),
+    linear-gradient(180deg, var(--card), var(--card-2));
+}
+
+.pitch{position:relative; overflow:hidden}
+.pitch::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(180px 80px at 20% 30%, rgba(31,191,117,.2), transparent 70%),
+    radial-gradient(160px 70px at 70% 70%, rgba(31,191,117,.14), transparent 70%);
+  pointer-events:none;
+}
+.checklist{list-style:square; padding-left:18px; margin:0}
+.checklist li{margin:6px 0}
+
+.price-grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px}
+.price-card{padding:20px; text-align:center; border:1px solid var(--line); border-radius:18px; background:linear-gradient(180deg, var(--card), var(--card-2)); box-shadow: var(--shadow)}
+.price-card.featured{outline:2px solid var(--brand); transform:scale(1.02)}
+.price{font-size:36px; margin:6px 0}
+.fine{color:var(--muted); font-size:14px}
+
+.site-footer{border-top:1px solid var(--line); padding:22px 0 30px; text-align:center}
+.footer-inner p{margin:6px 0}
+
+@media (max-width: 900px){
+  .hero-inner, .grid-2{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr; gap:14px}
+  .hero-copy h2{font-size:32px}
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <!-- Simple inline SVG football icon -->
+          <svg viewBox="0 0 64 64" role="img" aria-label="football">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="4"></circle>
+            <polygon points="32,10 42,20 38,34 26,34 22,20" fill="currentColor"></polygon>
+            <path d="M12 26 L22 20 M52 26 L42 20 M18 48 L26 34 M46 48 L38 34" stroke="currentColor" stroke-width="3" fill="none"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>LongLyfe Football Academy</h1>
+          <p class="tag">LLFA • Cape Town</p>
+        </div>
+      </div>
+      <nav class="top-actions">
+        <a class="btn ghost" href="#about">About</a>
+        <a class="btn ghost" href="#schedule">Training</a>
+        <a class="btn ghost" href="#fees">Fees</a>
+        <a class="btn primary" href="mailto:longlyfefootballacademy@co.za?subject=Join%20LLFA">Apply</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h2>Developing talent from grassroots to pro.</h2>
+        <p>
+          LLFA is an academy built to assist the community of Claremont and surrounding areas to
+          groom young athletes and showcase their talent — from grassroots football to professional pathways.
+        </p>
+        <ul class="bullets">
+          <li><strong>Target ages:</strong> 9–23 (boys & girls)</li>
+          <li><strong>Office hours:</strong> 09:00–18:00, Mon–Sat</li>
+          <li><strong>Training:</strong> Tue–Thu, 17:00–19:00</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:longlyfefootballacademy@co.za?subject=Join%20LLFA">Join now</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card">
+          <h3 class="card-title">Venue & Contact</h3>
+          <div class="kv">
+            <span class="k">Location</span>
+            <span class="v">Harfield Village, 9 Rosmead, Cape Town 7708</span>
+          </div>
+          <div class="kv">
+            <span class="k">Email</span>
+            <span class="v"><a href="mailto:longlyfefootballacademy@co.za">longlyfefootballacademy@co.za</a></span>
+          </div>
+          <div class="kv">
+            <span class="k">Office</span>
+            <span class="v">09:00–18:00 (Mon–Sat)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about" class="section">
+      <div class="container grid-2">
+        <div>
+          <h3>About LLFA</h3>
+          <p>
+            LongLyfe Football Academy (LLFA) is an organisation dedicated to
+            developing young athletes in the Claremont area and beyond. We start early to build strong fundamentals,
+            discipline and teamwork — helping players unlock their potential on and off the pitch.
+          </p>
+        </div>
+        <div class="note card">
+          <p><strong>Note:</strong> Athletes are encouraged to provide their own transport for training.</p>
+          <p><strong>Included with joining:</strong> Training kit and water bottle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="section alt">
+      <div class="container grid-2">
+        <div>
+          <h3>Training schedule</h3>
+          <p>We train three days a week during late afternoons to accommodate school timetables.</p>
+          <ul class="schedule">
+            <li><span>Tuesday</span><strong>17:00 – 19:00</strong></li>
+            <li><span>Wednesday</span><strong>17:00 – 19:00</strong></li>
+            <li><span>Thursday</span><strong>17:00 – 19:00</strong></li>
+          </ul>
+        </div>
+        <div class="card pitch">
+          <h4>What to bring</h4>
+          <ul class="checklist">
+            <li>Shin guards</li>
+            <li>Boots or turf shoes</li>
+            <li>Water bottle (also provided with joining)</li>
+            <li>Positive attitude</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="fees" class="section">
+      <div class="container">
+        <h3>Joining fees</h3>
+        <div class="price-grid">
+          <article class="price-card">
+            <h4>Age 9–12</h4>
+            <p class="price">R350</p>
+            <p class="fine">Includes training kit & water bottle</p>
+          </article>
+          <article class="price-card featured">
+            <h4>Age 13–16</h4>
+            <p class="price">R500</p>
+            <p class="fine">Includes training kit & water bottle</p>
+          </article>
+          <article class="price-card">
+            <h4>Age 17–23</h4>
+            <p class="price">R650</p>
+            <p class="fine">Includes training kit & water bottle</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container grid-2">
+        <div>
+          <h3>Contact & Registration</h3>
+          <p>
+            Email us with the player's name and age to start the registration process.
+            We’ll respond within office hours (Mon–Sat, 09:00–18:00).
+          </p>
+          <a class="btn primary" href="mailto:longlyfefootballacademy@co.za?subject=Join%20LLFA">Email LLFA</a>
+        </div>
+        <div class="card">
+          <h4>Address</h4>
+          <address>
+            Harfield Village<br/>
+            9 Rosmead<br/>
+            Cape Town 7708
+          </address>
+          <p class="fine">Training ground details are shared upon registration.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
